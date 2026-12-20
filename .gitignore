@@ -1,0 +1,23 @@
+# Binaries & archives
+Youtube music.zip
+Youtube music/
+*.so
+rust_video_lib/target/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Secrets & env
+.env
+.env.*
+*.key
+*.pem
+
+# NightOwl runtime artifacts
+state/
+runs/
+.omega/

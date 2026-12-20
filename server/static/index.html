@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Audio</title>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/glass.css?v=7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  <!-- Dynamic Apple Music Fluid Aurora Canvas -->
+  <canvas id="aurora-canvas"></canvas>
+  <div class="glass-ambient-overlay"></div>
+
+  <!-- Main App Container -->
+  <div class="app-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Liquid Audio</span>
+          <span class="brand-badge">LOSSLESS</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">DISCOVER</div>
+        <a href="#home" class="nav-item active" data-view="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Listen Now</span>
+        </a>
+        <a href="#explore" class="nav-item" data-view="explore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          <span>Explore</span>
+        </a>
+        <a href="#search" class="nav-item" data-view="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Search</span>
+        </a>
+
+        <div class="nav-section-title">LIBRARY</div>
+        <a href="#playlists" class="nav-item" data-view="playlists" id="nav-item-playlists">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          <span>Playlists</span>
+          <span class="nav-badge" id="playlists-count-badge">3</span>
+        </a>
+        <a href="#history" class="nav-item" data-view="history" id="nav-item-history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>History</span>
+          <span class="nav-badge" id="history-count-badge">0</span>
+        </a>
+        <a href="#library" class="nav-item" data-view="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Local Lossless</span>
+          <span class="nav-badge" id="local-count-badge">0</span>
+        </a>
+        <a href="#" class="nav-item" id="btn-open-importer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Import Playlist</span>
+        </a>
+
+        <div class="nav-section-title">SYSTEM</div>
+        <a href="#settings" class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <!-- Mini Source Indicator in Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="source-status-card" id="sidebar-source-indicator">
+          <span class="indicator-dot online"></span>
+          <span class="source-name">Engine: PipeWire / FLAC</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="main-content">
+      <!-- Top Glass Header Bar -->
+      <header class="top-header glass-bar">
+        <div class="header-search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="global-search-input" placeholder="Search songs, artists, albums, or paste playlist links..." autocomplete="off">
+          <button class="clear-search-btn" id="btn-clear-search">&times;</button>
+        </div>
+
+        <div class="header-actions">
+          <button class="glass-action-btn" id="btn-toggle-stats-top" title="Stats for Nerds (Audio Telemetry)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <span class="action-label">Stats</span>
+          </button>
+          <button class="glass-action-btn" id="btn-rescan-top" title="Rescan Local Library">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-viewport">
+        <!-- 1. Home View -->
+        <section id="view-home" class="app-view active">
+          <div class="hero-banner glass-card">
+            <div class="hero-content">
+              <span class="hero-tag">FEATURED HI-RES LOSSLESS</span>
+              <h1 class="hero-title">Bit-Perfect Studio Audio</h1>
+              <p class="hero-subtitle">BitChord-inspired lossless priority resolver with PipeWire gapless playback and Apple Music Liquid Glass aesthetics.</p>
+              <div class="hero-buttons">
+                <button class="btn-primary" id="btn-hero-play">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                  Play Trending
+                </button>
+                <button class="btn-secondary" id="btn-hero-explore">Explore Lossless</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. Jump Back In (Recently Played) -->
+          <div class="content-section" id="section-jump-back-in" style="display: none;">
+            <div class="section-header">
+              <h2 class="section-title">Jump Back In</h2>
+              <span class="section-more" id="btn-see-all-history" style="cursor: pointer;">See all history</span>
+            </div>
+            <div class="cards-grid" id="home-jump-back-in-grid">
+              <!-- Dynamically populated from history -->
+            </div>
+          </div>
+
+          <!-- 2. In Heavy Rotation (Most Played) -->
+          <div class="content-section" id="section-heavy-rotation" style="display: none;">
+            <div class="section-header">
+              <h2 class="section-title">In Heavy Rotation</h2>
+              <span class="section-more">Your most played songs</span>
+            </div>
+            <div class="cards-grid" id="home-heavy-rotation-grid">
+              <!-- Dynamically populated from top tracks -->
+            </div>
+          </div>
+
+          <!-- 3. Made For You (Personalized Recommendations) -->
+          <div class="content-section" id="section-made-for-you" style="display: none;">
+            <div class="section-header">
+              <h2 class="section-title" id="home-made-for-you-title">Made For You</h2>
+              <span class="section-more">Tailored to your taste</span>
+            </div>
+            <div class="cards-grid" id="home-made-for-you-grid">
+              <!-- Dynamically populated from vibe / top artist -->
+            </div>
+          </div>
+
+          <!-- 4. Trending & Global Charts -->
+          <div class="content-section">
+            <div class="section-header">
+              <h2 class="section-title">Trending Hits & Charts</h2>
+              <span class="section-more">Updated live</span>
+            </div>
+            <div class="cards-grid" id="home-trending-grid">
+              <!-- Dynamically populated -->
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <div class="section-header">
+              <h2 class="section-title">Featured Playlists & Mixes</h2>
+              <span class="section-more" id="btn-view-all-playlists" style="cursor: pointer;">See all playlists</span>
+            </div>
+            <div class="cards-grid" id="home-playlists-grid">
+              <!-- Dynamically populated playlists -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Explore View -->
+        <section id="view-explore" class="app-view">
+          <div class="content-section">
+            <div class="section-header">
+              <h2 class="section-title">Curated Lossless Playlists</h2>
+            </div>
+            <div class="cards-grid" id="explore-playlists-grid"></div>
+          </div>
+
+          <div class="content-section">
+            <div class="section-header">
+              <h2 class="section-title">Browse Genres & Moods</h2>
+            </div>
+            <div class="genres-grid">
+              <div class="genre-pill card-grad-1" data-genre="Electronic">Electronic & Synth</div>
+              <div class="genre-pill card-grad-2" data-genre="Rock">Rock & Metal</div>
+              <div class="genre-pill card-grad-3" data-genre="Hip Hop">Hip-Hop & R&B</div>
+              <div class="genre-pill card-grad-4" data-genre="Classical">Audiophile Classical (Hi-Res)</div>
+              <div class="genre-pill card-grad-5" data-genre="Jazz">Jazz & Soul (Lossless)</div>
+              <div class="genre-pill card-grad-6" data-genre="Ambient">Ambient & Chillout</div>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <div class="section-header">
+              <h2 class="section-title">New Releases & Recommendations</h2>
+            </div>
+            <div class="cards-grid" id="explore-grid"></div>
+          </div>
+        </section>
+
+        <!-- 3. Search View -->
+        <section id="view-search" class="app-view">
+          <div class="search-filters-bar">
+            <button class="filter-chip active" data-filter="all">All Sources</button>
+            <button class="filter-chip" data-filter="local">Priority 1: Local FLAC</button>
+            <button class="filter-chip" data-filter="subsonic">Priority 2: Subsonic</button>
+            <button class="filter-chip" data-filter="playlists">Playlists</button>
+            <button class="filter-chip" data-filter="online">Online Songs</button>
+          </div>
+
+          <div id="search-results-container">
+            <div class="search-empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <p>Type in the search bar above to query songs, albums, and local FLAC audio files.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Playlists View -->
+        <section id="view-playlists" class="app-view">
+          <div class="library-header glass-card">
+            <div class="library-summary">
+              <div class="lib-icon-badge" style="background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple)); box-shadow: 0 6px 18px rgba(250, 45, 85, 0.4);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+              </div>
+              <div>
+                <h1 class="library-title">Your Playlists</h1>
+                <p class="library-meta">Curated lossless collections, custom mixes, and imported playlists.</p>
+              </div>
+            </div>
+            <div class="library-actions">
+              <button class="btn-primary" id="btn-share-liked-playlist" title="Copy one shareable YouTube playlist link for all your Liked Songs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                Share Liked Link
+              </button>
+              <button class="btn-secondary" id="btn-open-create-playlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Playlist
+              </button>
+              <button class="btn-secondary" id="btn-save-queue-as-playlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                Save Queue as Playlist
+              </button>
+            </div>
+          </div>
+
+          <div class="cards-grid" id="playlists-grid">
+            <!-- Dynamically populated playlists -->
+          </div>
+        </section>
+
+        <!-- 5. Playlist Detail View -->
+        <section id="view-playlist-detail" class="app-view">
+          <div class="playlist-detail-header glass-card">
+            <button class="btn-back" id="btn-back-to-playlists">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              <span id="btn-back-text">Back</span>
+            </button>
+            <div class="playlist-hero">
+              <div class="playlist-hero-cover-wrap">
+                <img id="playlist-detail-cover" src="" alt="Cover">
+              </div>
+              <div class="playlist-hero-info">
+                <span class="hero-tag" id="playlist-detail-tag">PLAYLIST</span>
+                <h1 class="playlist-detail-title" id="playlist-detail-title">Playlist Title</h1>
+                <p class="playlist-detail-desc" id="playlist-detail-desc"></p>
+                <div class="playlist-detail-meta" id="playlist-detail-meta">0 tracks • 0 min</div>
+                <div class="playlist-hero-actions">
+                  <button class="btn-primary" id="btn-playlist-play-all">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Play All
+                  </button>
+                  <button class="btn-secondary" id="btn-playlist-shuffle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                    Shuffle
+                  </button>
+                  <button class="btn-secondary" id="btn-playlist-share-yt" title="Copy one shareable YouTube playlist link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                    Share Link
+                  </button>
+                  <button class="btn-secondary btn-danger-hover" id="btn-playlist-delete" title="Delete Playlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracks-table-container glass-card" style="margin-top: 24px;">
+            <table class="tracks-table" id="playlist-tracks-table">
+              <thead>
+                <tr>
+                  <th style="width: 44px">#</th>
+                  <th>Title & Artist</th>
+                  <th>Album</th>
+                  <th>Quality / Source</th>
+                  <th>Duration</th>
+                  <th style="width: 80px">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="playlist-tracks-tbody">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Library View -->
+        <section id="view-library" class="app-view">
+          <div class="library-header glass-card">
+            <div class="library-summary">
+              <div class="lib-icon-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+              </div>
+              <div>
+                <h1 class="library-title">Local Music Library</h1>
+                <p class="library-meta"><span id="lib-track-count">0</span> tracks indexed from your configured music folders.</p>
+              </div>
+            </div>
+            <div class="library-actions">
+              <button class="btn-primary" id="btn-play-all-local">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Play All
+              </button>
+              <button class="btn-secondary" id="btn-rescan-library">Rescan Folders</button>
+            </div>
+          </div>
+
+          <div class="tracks-table-container glass-card">
+            <table class="tracks-table" id="local-tracks-table">
+              <thead>
+                <tr>
+                  <th style="width: 44px">#</th>
+                  <th>Title & Artist</th>
+                  <th>Album</th>
+                  <th>Quality / Codec</th>
+                  <th>Duration</th>
+                  <th style="width: 60px">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="local-tracks-tbody">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. History View -->
+        <section id="view-history" class="app-view">
+          <div class="library-header glass-card">
+            <div class="library-summary">
+              <div class="lib-icon-badge" style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); box-shadow: 0 6px 18px rgba(10, 132, 255, 0.4);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div>
+                <h1 class="library-title">Listening History</h1>
+                <p class="library-meta"><span id="history-total-count">0</span> tracks played • Jump back into your listening sessions.</p>
+              </div>
+            </div>
+            <div class="library-actions">
+              <button class="btn-primary" id="btn-play-all-history">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Play All History
+              </button>
+              <button class="btn-secondary" id="btn-save-history-playlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                Save as Playlist
+              </button>
+              <button class="btn-secondary" id="btn-clear-history" style="color:var(--accent-pink);">
+                Clear History
+              </button>
+            </div>
+          </div>
+
+          <div class="tracks-table-container glass-card">
+            <table class="tracks-table" id="history-tracks-table">
+              <thead>
+                <tr>
+                  <th style="width: 44px">#</th>
+                  <th>Title & Artist</th>
+                  <th>Album</th>
+                  <th style="width: 80px">Plays</th>
+                  <th>Last Played</th>
+                  <th>Duration</th>
+                  <th style="width: 80px">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-tracks-tbody">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Settings View -->
+        <section id="view-settings" class="app-view">
+          <div class="settings-grid">
+            <!-- Source Priority Chain Manager -->
+            <div class="settings-card glass-card">
+              <div class="settings-header">
+                <div class="settings-icon p-icon-gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <div>
+                  <h3 class="settings-title">Lossless Source Priority Chain</h3>
+                  <p class="settings-desc">Liquid Audio resolves sources in strict priority order before fallback streaming.</p>
+                </div>
+              </div>
+              <div class="priority-chain-list">
+                <div class="priority-step-item active">
+                  <span class="step-num">1</span>
+                  <div class="step-info">
+                    <strong>Local FLAC / ALAC / WAV Library</strong>
+                    <p>Scanned on your storage drive with Mutagen. Maximum resolution bit-perfect playback.</p>
+                  </div>
+                  <span class="step-badge badge-flac">PRIORITY 1</span>
+                </div>
+                <div class="priority-step-item">
+                  <span class="step-num">2</span>
+                  <div class="step-info">
+                    <strong>Self-Hosted Subsonic / Navidrome / Jellyfin</strong>
+                    <p>Streams original FLAC files from your private home server without lossy re-encoding.</p>
+                  </div>
+                  <span class="step-badge badge-navidrome">PRIORITY 2</span>
+                </div>
+                <div class="priority-step-item active">
+                  <span class="step-num">3</span>
+                  <div class="step-info">
+                    <strong>JioSaavn Studio (320kbps) & Pluggable Hi-Res</strong>
+                    <p>Streams direct studio master 320kbps AAC without re-compression, plus custom Hi-Res plugins.</p>
+                  </div>
+                  <span class="step-badge badge-hires">PRIORITY 3</span>
+                </div>
+                <div class="priority-step-item">
+                  <span class="step-num">4</span>
+                  <div class="step-info">
+                    <strong>YouTube Music Best Audio (Fallback)</strong>
+                    <p>Fallback audio stream extracted via yt-dlp at highest available Opus / AAC bitrate.</p>
+                  </div>
+                  <span class="step-badge badge-stream">PRIORITY 4</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Self-Hosted Subsonic / Navidrome Settings -->
+            <div class="settings-card glass-card">
+              <div class="settings-header">
+                <div class="settings-icon p-icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                </div>
+                <div>
+                  <h3 class="settings-title">Self-Hosted Server (Navidrome / Subsonic)</h3>
+                  <p class="settings-desc">Configure your private lossless music server endpoint.</p>
+                </div>
+              </div>
+              <div class="settings-form">
+                <div class="form-toggle-row">
+                  <label for="cfg-subsonic-enabled">Enable Self-Hosted Lossless Source</label>
+                  <input type="checkbox" id="cfg-subsonic-enabled">
+                </div>
+                <div class="form-row">
+                  <label>Server Endpoint URL</label>
+                  <input type="text" id="cfg-subsonic-url" placeholder="http://192.168.1.100:4533 or https://music.yourdomain.com">
+                </div>
+                <div class="form-row form-cols-2">
+                  <div>
+                    <label>Username</label>
+                    <input type="text" id="cfg-subsonic-user" placeholder="admin">
+                  </div>
+                  <div>
+                    <label>Password / Token</label>
+                    <input type="password" id="cfg-subsonic-pass" placeholder="••••••••">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn-secondary" id="btn-test-subsonic">Test Connection</button>
+                  <span id="subsonic-test-result" class="test-result-badge"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Local Music Folders -->
+            <div class="settings-card glass-card">
+              <div class="settings-header">
+                <div class="settings-icon p-icon-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <div>
+                  <h3 class="settings-title">Local Music Folders</h3>
+                  <p class="settings-desc">Specify directories to scan for FLAC, ALAC, WAV, and audio files.</p>
+                </div>
+              </div>
+              <div class="settings-form">
+                <div id="local-dirs-list" class="dirs-list"></div>
+                <div class="form-row form-cols-flex">
+                  <input type="text" id="cfg-new-dir" placeholder="/home/username/Music">
+                  <button class="btn-secondary" id="btn-add-dir">Add Folder</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Connected Accounts & Cloud Sync -->
+            <div class="settings-card glass-card">
+              <div class="settings-header">
+                <div class="settings-icon p-icon-gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                </div>
+                <div>
+                  <h3 class="settings-title">Connected Accounts (Cloud Sync)</h3>
+                  <p class="settings-desc">Link YouTube Music or Spotify to sync your personal feeds, history, and library.</p>
+                </div>
+              </div>
+              <div class="settings-form">
+                <!-- YouTube Music Sync -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 16px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                    <div>
+                      <strong style="font-size:0.95rem; color:#fff;">YouTube Music Account</strong>
+                      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Sync your personal "Listen Again", "Mixed for you", and cloud history.</p>
+                    </div>
+                    <span id="ytmusic-account-badge" class="nav-badge" style="background:rgba(255,255,255,0.1); color:var(--text-muted);">NOT LINKED</span>
+                  </div>
+                  <div id="ytmusic-connect-box">
+                    <p style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:8px;">Paste raw request headers from <code style="color:var(--accent-cyan)">music.youtube.com</code> (Network tab -> any request headers) to link your account:</p>
+                    <textarea id="ytmusic-headers-input" placeholder="Paste headers here..." style="width:100%; height:70px; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); border-radius:var(--radius-sm); color:#fff; font-family:monospace; font-size:0.75rem; padding:8px; resize:vertical;"></textarea>
+                    <div style="display:flex; gap:10px; margin-top:8px;">
+                      <button class="btn-primary" id="btn-connect-ytmusic" style="padding:6px 14px; font-size:0.8rem;">Link Account</button>
+                      <button class="btn-secondary" id="btn-disconnect-ytmusic" style="display:none; padding:6px 14px; font-size:0.8rem; color:var(--accent-pink);">Disconnect</button>
+                    </div>
+                    <span id="ytmusic-connect-status" style="font-size:0.78rem; margin-top:6px; display:block;"></span>
+                  </div>
+                </div>
+
+                <!-- Spotify Sync -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 16px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                    <div>
+                      <strong style="font-size:0.95rem; color:#fff;">Spotify Playlists & Library Importer</strong>
+                      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Paste any Spotify playlist, album, or track URL to import directly into your library.</p>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:10px;">
+                    <button class="btn-secondary" id="btn-settings-open-importer" style="font-size:0.82rem; padding:8px 16px;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;margin-right:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      Open Spotify & YouTube Importer
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Audio Playback & mpv Settings -->
+            <div class="settings-card glass-card">
+              <div class="settings-header">
+                <div class="settings-icon p-icon-green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5v14M7 9v6M22 8v8M2 11v2"></path></svg>
+                </div>
+                <div>
+                  <h3 class="settings-title">Audio Engine (mpv & PipeWire)</h3>
+                  <p class="settings-desc">Configure bit-perfect output, gapless playback, and crossfade.</p>
+                </div>
+              </div>
+              <div class="settings-form">
+                <div class="form-toggle-row">
+                  <div>
+                    <label for="cfg-gapless">Gapless Audio Playback</label>
+                    <p class="sub-label">Seamless track transitions without silence between songs.</p>
+                  </div>
+                  <input type="checkbox" id="cfg-gapless" checked>
+                </div>
+                <div class="form-slider-row">
+                  <div class="slider-header">
+                    <label>Crossfade Duration</label>
+                    <span id="crossfade-val" class="slider-badge">2.0s</span>
+                  </div>
+                  <input type="range" id="cfg-crossfade" min="0" max="12" step="0.5" value="2.0">
+                </div>
+                <div class="form-row">
+                  <label>Audio Output Sink</label>
+                  <select id="cfg-ao">
+                    <option value="pipewire,pulse,alsa">PipeWire (Bit-Perfect Auto Fallback)</option>
+                    <option value="pulse">PulseAudio</option>
+                    <option value="alsa">Direct ALSA (Hardware Exclusive)</option>
+                  </select>
+                </div>
+                <div class="form-actions">
+                  <button class="btn-primary" id="btn-save-settings">Save Settings</button>
+                  <span id="save-settings-result" class="test-result-badge"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bottom Frosted Glass Now Playing Bar -->
+  <footer class="now-playing-bar glass-bar">
+    <!-- Left: Track Info & Resolution Badge -->
+    <div class="np-left">
+      <div class="np-cover-wrap" id="btn-open-lyrics">
+        <img id="np-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%231f242d'/%3E%3C/svg%3E" alt="Album Cover">
+        <div class="np-cover-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </div>
+      </div>
+      <div class="np-meta">
+        <div class="np-title-row">
+          <span id="np-title" class="np-title">No Track Loaded</span>
+          <span id="np-quality-badge" class="quality-badge badge-lossless">LOSSLESS</span>
+        </div>
+        <span id="np-artist" class="np-artist">Liquid Audio Player</span>
+      </div>
+    </div>
+
+    <!-- Center: Playback Controls & Progress -->
+    <div class="np-center">
+      <div class="controls-row">
+        <button class="ctrl-btn" id="btn-shuffle" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-prev" title="Previous Track">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="3"></line></svg>
+        </button>
+        <button class="ctrl-btn btn-play-pause" id="btn-play-pause" title="Play / Pause">
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+          <svg id="icon-pause" style="display:none" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-next" title="Next Track">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="3"></line></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-repeat" title="Repeat (Off / All / One)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        </button>
+        <button class="ctrl-btn active" id="btn-autoplay" title="Autoplay Similar Vibe (Infinity Mode: ON)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.178 8c5.096 0 5.096 8 0 8-2.612 0-3.95-1.92-5.178-4-1.228-2.08-2.566-4-5.178-4-5.096 0-5.096 8 0 8 2.612 0 3.95-1.92 5.178-4 1.228-2.08 2.566-4 5.178-4z"></path></svg>
+        </button>
+      </div>
+
+      <div class="scrubber-row">
+        <span id="time-current" class="time-label">0:00</span>
+        <div class="progress-bar-wrap" id="progress-container">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+          <div class="progress-thumb" id="progress-thumb"></div>
+        </div>
+        <span id="time-duration" class="time-label">0:00</span>
+      </div>
+    </div>
+
+    <!-- Right: Telemetry Badge, DSP, Actions, Volume -->
+    <div class="np-right">
+      <div class="np-right-top">
+        <!-- Audio Vibe / DSP Preset -->
+        <select id="dsp-preset-select" class="glass-select" title="Audio Vibe / Enhancer" style="font-size:0.72rem;padding:3px 10px;">
+          <option value="auto">Auto Vibe</option>
+          <option value="normal">Pure</option>
+          <option value="8d">8D Audio</option>
+          <option value="slowed">Slowed + Reverb</option>
+          <option value="lofi">Lo-Fi</option>
+          <option value="bass">Bass Boost</option>
+        </select>
+
+        <!-- "Stats for Nerds" Live Telemetry Pill -->
+        <button class="telemetry-pill" id="btn-telemetry-badge" title="Click to view real-time Stats for Nerds">
+          <span class="pill-dot"></span>
+          <span id="telemetry-short-info">FLAC 96kHz 24b</span>
+        </button>
+      </div>
+
+      <div class="np-right-bottom">
+        <!-- Vibe Video Mode Toggle Button -->
+        <button class="glass-icon-btn" id="btn-toggle-video" title="Vibe Video Mode (Audio Only by default)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+        </button>
+
+        <!-- Synced Lyrics Toggle Button -->
+        <button class="glass-icon-btn" id="btn-toggle-lyrics" title="Time-Synced Lyrics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line><line x1="9" y1="14" x2="13" y2="14"></line></svg>
+        </button>
+
+        <!-- Queue Drawer Toggle -->
+        <button class="glass-icon-btn" id="btn-toggle-queue" title="Up Next Queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        </button>
+
+        <!-- Like Current Track (Adds to Liked Songs Playlist) -->
+        <button class="glass-icon-btn" id="btn-like-current" title="Like Song (Save to Liked Songs Playlist)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </button>
+
+        <!-- Share YouTube Link (Discord / Group Play) -->
+        <button class="glass-icon-btn" id="btn-share-yt" title="Copy YouTube Link (for Discord / Group Play)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        </button>
+
+        <!-- Download Button -->
+        <button class="glass-icon-btn" id="btn-download-current" title="Save Track Offline (Lossless Tagged)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+
+        <!-- Volume Control Bar -->
+        <div class="volume-control" id="volume-control-wrap">
+          <button class="glass-icon-btn" id="btn-volume-icon" title="Mute / Unmute">
+            <svg id="icon-vol-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <svg id="icon-vol-muted" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          </button>
+          <div class="volume-slider-bar" id="volume-slider-track" title="Adjust Volume (Click, Drag, or Scroll Wheel)">
+            <div class="volume-bar-bg">
+              <div class="volume-bar-fill" id="volume-bar-fill" style="width: 85%;"></div>
+            </div>
+            <div class="volume-thumb" id="volume-thumb" style="left: 85%;"></div>
+          </div>
+          <span class="volume-pct-label" id="volume-pct-label">85%</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Immersive Apple Music Synced Lyrics View (Drawer/Modal) -->
+  <div class="lyrics-view-overlay" id="lyrics-overlay">
+    <div class="lyrics-header">
+      <div class="lyrics-toolbar">
+        <!-- Variety / Version Dropdown -->
+        <div class="lyrics-variety-picker" id="lyrics-variety-picker" style="display: none;">
+          <span class="toolbar-label">Version:</span>
+          <select id="lyrics-variety-select" class="glass-select" title="Switch Lyric Version"></select>
+        </div>
+
+        <!-- Mode Switcher: Synced vs Plain Reading -->
+        <div class="lyrics-mode-toggle lyrics-only-tool" id="lyrics-mode-toggle">
+          <button class="lyrics-tool-btn active" id="btn-lyrics-mode-synced" title="Karaoke Flow (Follow Song)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+            <span>Synced</span>
+          </button>
+          <button class="lyrics-tool-btn" id="btn-lyrics-mode-plain" title="Reading Sheet (Static Full Text)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Reading</span>
+          </button>
+        </div>
+
+        <!-- Font Size Controls -->
+        <div class="lyrics-font-controls lyrics-only-tool" id="lyrics-font-controls">
+          <button class="lyrics-tool-btn" id="btn-lyrics-font-sm" title="Compact Font Size">Aa-</button>
+          <button class="lyrics-tool-btn active" id="btn-lyrics-font-md" title="Default Font Size">Aa</button>
+          <button class="lyrics-tool-btn" id="btn-lyrics-font-lg" title="Immersive Large Font">Aa+</button>
+        </div>
+
+        <!-- Audio vs Video Stage Switch (Song | Video) -->
+        <div class="lyrics-mode-toggle" id="stage-media-toggle">
+          <button class="lyrics-tool-btn active" id="btn-stage-mode-audio" title="Normal Audio Mode (FLAC / High-Res Audio Only)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+            <span>Song</span>
+          </button>
+          <button class="lyrics-tool-btn" id="btn-stage-mode-video" title="Vibe Video Mode (Watch Music Video)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Video</span>
+          </button>
+        </div>
+
+        <!-- Optional Lyrics Toggle in Video Mode (off by default) -->
+        <button class="lyrics-tool-btn" id="btn-stage-lyrics" title="Show / Hide Optional Lyrics with Video" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>Lyrics</span>
+        </button>
+
+        <!-- Video Quality Selector (visible in Video Mode) -->
+        <select id="video-quality-select" class="glass-select" title="Video Stream Quality" style="display:none;">
+          <option value="360" selected>360p Smooth</option>
+          <option value="480">480p SD</option>
+          <option value="720">720p HD</option>
+        </select>
+
+        <!-- Theater Expand Toggle (full viewport window) -->
+        <button class="lyrics-tool-btn" id="btn-video-theater" title="Theater Mode (Fill Whole App Window)" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M6 8h12v8H6z"></path></svg>
+          <span>Theater</span>
+        </button>
+
+        <!-- True Fullscreen Toggle -->
+        <button class="lyrics-tool-btn" id="btn-video-fullscreen" title="Fullscreen (F / Double-Click Video)" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          <span>Fullscreen</span>
+        </button>
+
+        <!-- Alignment Toggle -->
+        <button class="lyrics-tool-btn lyrics-only-tool" id="btn-lyrics-align" title="Toggle Centered / Left Alignment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"></line><line x1="17" y1="12" x2="7" y2="12"></line><line x1="19" y1="18" x2="5" y2="18"></line></svg>
+        </button>
+
+        <!-- Sync Offset Nudge (-2s / -0.5s / Reset / +0.5s / +2s) -->
+        <div class="lyrics-font-controls lyrics-only-tool" id="lyrics-sync-controls" title="Adjust Lyrics Sync Offset">
+          <button class="lyrics-tool-btn" id="btn-lyrics-sync-m2" title="Delay Lyrics (-2s)">-2s</button>
+          <button class="lyrics-tool-btn" id="btn-lyrics-sync-minus" title="Delay Lyrics (-0.5s)">-0.5s</button>
+          <button class="lyrics-tool-btn" id="btn-lyrics-sync-reset" title="Reset Sync Offset">0.0s</button>
+          <button class="lyrics-tool-btn" id="btn-lyrics-sync-plus" title="Advance Lyrics (+0.5s)">+0.5s</button>
+          <button class="lyrics-tool-btn" id="btn-lyrics-sync-p2" title="Advance Lyrics (+2s)">+2s</button>
+        </div>
+      </div>
+
+      <button class="glass-close-btn" id="btn-close-lyrics" title="Close Stage">&times;</button>
+    </div>
+    <div class="lyrics-split-container" id="lyrics-split-container">
+      <div class="lyrics-artwork-col">
+        <div class="lyrics-cover-wrapper" id="lyrics-cover-wrapper">
+          <img id="lyrics-artwork-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%231f242d'/%3E%3C/svg%3E" alt="Album Art">
+          <video id="vibe-video-player" muted playsinline preload="auto" style="display:none;"></video>
+          <span class="video-status-pill" id="video-status-pill" style="display:none;">Loading Video...</span>
+        </div>
+        <div class="lyrics-track-meta">
+          <h2 id="lyrics-track-title">Title</h2>
+          <h3 id="lyrics-track-artist">Artist</h3>
+          <span id="lyrics-quality-pill" class="quality-badge badge-hires">HI-RES LOSSLESS</span>
+        </div>
+      </div>
+      <div class="lyrics-content-col" id="lyrics-scroll-container">
+        <!-- Interactive synced lines rendered here -->
+        <div id="lyrics-lines-wrapper" class="lyrics-lines">
+          <p class="lyrics-placeholder">Loading synced lyrics...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact floating controls bar shown in Theater / Fullscreen Video Mode -->
+    <div class="theater-bottom-bar" id="theater-bottom-bar">
+      <button class="glass-icon-btn theater-ctrl-btn" id="btn-theater-play" title="Play / Pause">Play</button>
+      <span class="time-label" id="theater-time-cur">0:00</span>
+      <div class="theater-scrubber-wrap" id="theater-progress-container">
+        <div class="progress-bar-fill" id="theater-progress-fill"></div>
+      </div>
+      <span class="time-label" id="theater-time-dur">0:00</span>
+      <button class="lyrics-tool-btn" id="btn-theater-exit" title="Exit Theater / Fullscreen">Exit</button>
+    </div>
+  </div>
+
+  <!-- "Stats for Nerds" Floating Telemetry Popover -->
+  <div class="stats-popover glass-card" id="stats-popover">
+    <div class="popover-header">
+      <div class="stats-title-group">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        <h4>Stats for Nerds</h4>
+      </div>
+      <button class="close-popover-btn" id="btn-close-stats">&times;</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-label">Active Source</span>
+        <span class="stat-value highlight" id="stat-source">Local Library (Priority 1)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Resolution Chain</span>
+        <span class="stat-value" id="stat-priority-tier">Priority Tier 1 (Lossless Match)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Audio Codec</span>
+        <span class="stat-value highlight" id="stat-codec">FLAC</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Sample Rate</span>
+        <span class="stat-value" id="stat-samplerate">96.0 kHz</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Bit Depth</span>
+        <span class="stat-value" id="stat-bitdepth">24-bit</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Real-time Bitrate</span>
+        <span class="stat-value" id="stat-bitrate">2,150 kbps</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Audio Output Sink</span>
+        <span class="stat-value" id="stat-ao">PipeWire (Bit-Perfect)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Channels</span>
+        <span class="stat-value" id="stat-channels">Stereo (2.0)</span>
+      </div>
+    </div>
+
+    <!-- Source Resolver Decision Audit Log -->
+    <div class="resolver-audit-box">
+      <h5>Source Resolver Priority Audit:</h5>
+      <ul id="resolver-audit-list">
+        <li>[1] Local Music Library: Checked (Matched FLAC 24/96)</li>
+        <li>[2] Subsonic / Navidrome: Skipped (Local FLAC won)</li>
+        <li>[3] YouTube Music: Fallback not needed</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Up Next Queue Drawer -->
+  <aside class="queue-drawer glass-panel" id="queue-drawer">
+    <div class="drawer-header">
+      <h3>Up Next Queue</h3>
+      <div class="queue-header-actions">
+        <button class="queue-autoplay-pill active" id="btn-queue-autoplay" title="Toggle Autoplay Vibe Radio">
+          <span class="pill-infinity">∞</span> Autoplay
+        </button>
+        <button class="btn-secondary" id="btn-save-queue-playlist" title="Save this queue as a permanent playlist" style="font-size:0.75rem;padding:4px 10px;">Save as Playlist</button>
+        <button class="btn-text-danger" id="btn-clear-queue">Clear</button>
+        <button class="close-popover-btn" id="btn-close-queue">&times;</button>
+      </div>
+    </div>
+    <div class="queue-list" id="queue-tracks-list">
+      <!-- Tracks rendered here -->
+    </div>
+  </aside>
+
+  <!-- Playlist Importer Modal -->
+  <div class="modal-backdrop" id="modal-importer">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3>Import Playlist or Song URL</h3>
+        <button class="close-popover-btn" id="btn-close-importer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Paste a <strong>Spotify</strong> or <strong>YouTube</strong> link (playlist, album, or song/video URL). Liquid Audio will parse the track(s), resolve them through the Lossless Priority Chain, and save them directly into your Playlists library!</p>
+        <div class="form-row">
+          <input type="text" id="import-playlist-url" placeholder="Paste YouTube link (https://youtu.be/... or playlist) or Spotify link...">
+        </div>
+        <div class="modal-actions">
+          <button class="btn-primary" id="btn-submit-import">Fetch, Match & Save to Playlists</button>
+        </div>
+        <div id="import-status-box" style="margin-top: 14px; display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create New Playlist Modal -->
+  <div class="modal-backdrop" id="modal-create-playlist">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3>Create New Playlist</h3>
+        <button class="close-popover-btn" id="btn-close-create-playlist">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label>Playlist Name</label>
+          <input type="text" id="new-playlist-name" placeholder="e.g. Late Night Studio Lossless">
+        </div>
+        <div class="form-row">
+          <label>Description (Optional)</label>
+          <input type="text" id="new-playlist-desc" placeholder="e.g. My favorite 320k & FLAC master tracks">
+        </div>
+        <div class="modal-actions" style="margin-top: 18px;">
+          <button class="btn-secondary" id="btn-cancel-create-playlist">Cancel</button>
+          <button class="btn-primary" id="btn-submit-create-playlist">Create Playlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Song to Playlist Modal -->
+  <div class="modal-backdrop" id="modal-add-to-playlist">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3>Add to Playlist</h3>
+        <button class="close-popover-btn" id="btn-close-add-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="add-track-modal-desc">Select a playlist to add this track to:</p>
+        <div class="form-row">
+          <select id="add-to-playlist-select" class="glass-select" style="width:100%;height:40px;font-size:0.9rem;border-radius:var(--radius-sm);"></select>
+        </div>
+        <div class="modal-actions" style="margin-top: 18px; justify-content: space-between;">
+          <button class="btn-text" id="btn-add-modal-new-pl" style="font-size:0.85rem;color:var(--accent-pink);">+ Or create new playlist</button>
+          <div style="display:flex;gap:10px;">
+            <button class="btn-secondary" id="btn-cancel-add-modal">Cancel</button>
+            <button class="btn-primary" id="btn-submit-add-track">Add Song</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Queue as Playlist Modal -->
+  <div class="modal-backdrop" id="modal-save-queue-playlist">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3>Save Queue as Playlist</h3>
+        <button class="close-popover-btn" id="btn-close-queue-save-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="save-queue-modal-desc">Save all tracks from your active playback queue into a new playlist.</p>
+        <div class="form-row">
+          <label>Playlist Name</label>
+          <input type="text" id="queue-playlist-name" placeholder="e.g. My Queue Mix">
+        </div>
+        <div class="modal-actions" style="margin-top: 18px;">
+          <button class="btn-secondary" id="btn-cancel-queue-save-modal">Cancel</button>
+          <button class="btn-primary" id="btn-submit-save-queue">Save Playlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js?v=7"></script>
+  <script src="js/visualizer.js?v=7"></script>
+  <script src="js/lyrics.js?v=7"></script>
+  <script src="js/player.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
+</body>
+</html>
