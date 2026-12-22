@@ -24,7 +24,7 @@ class LRCLibClient:
     def _get_cache_path(self, title: str, artist: str, duration: Optional[float] = None) -> Path:
         dur_bucket = int(round(duration / 5.0) * 5) if duration and duration > 0 else 0
         key = f"v2_{artist.lower()}__{title.lower()}__{dur_bucket}"
-        filename = hashlib.md5(key.encode("utf-8")).hexdigest() + ".json"
+        filename = hashlib.sha256(key.encode("utf-8")).hexdigest() + ".json"
         return LYRICS_CACHE_DIR / filename
 
     def get_lyrics(self, title: str, artist: str, album: Optional[str] = None, duration: Optional[float] = None, local_path: Optional[str] = None) -> Dict[str, Any]:

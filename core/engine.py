@@ -29,7 +29,13 @@ DSP_PRESETS = {
 
 class MPVAudioEngine:
     def __init__(self, socket_path: Optional[str] = None, ao: str = "pipewire,pulse,alsa", gapless: bool = True, volume: int = 85, on_track_end: Optional[Callable[[], None]] = None):
-        self.socket_path = socket_path or f"/tmp/liquid_audio_mpv_{os.getuid()}.sock"
+        if socket_path:
+            self.socket_path = socket_path
+        else:
+            runtime_dir = os.environ.get("XDG_RUNTIME_DIR")
+            base_dir = Path(runtime_dir) if runtime_dir else (Path.home() / ".cache" / "liquid_audio")
+            base_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+            self.socket_path = str(base_dir / f"liquid_audio_mpv_{os.getuid()}.sock")
         self.ao = ao or "pipewire,pulse,alsa"
         self.gapless = gapless
         self.crossfade = 2.0  # seconds
